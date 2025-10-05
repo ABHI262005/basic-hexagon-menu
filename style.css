@@ -1,0 +1,110 @@
+body {
+  margin: 0;
+  font-family: 'Roboto Mono', monospace;
+  background: linear-gradient(120deg, #1a1a1a, #0d0d0d);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Animated background text */
+body::before {
+  content: "HACKER STYLE HEXAGON MENU";
+  position: absolute;
+  font-size: 6rem;
+  font-weight: bold;
+  color: rgba(255,255,255,0.05);
+  white-space: nowrap;
+  animation: moveText 20s linear infinite;
+  top: 30%;
+  left: -100%;
+}
+
+@keyframes moveText {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* Hexagon layout */
+.hexagon-container {
+  display: flex;
+  flex-wrap: wrap;
+  width: 700px;
+  justify-content: center;
+  z-index: 10;
+  position: relative;
+}
+
+.hex {
+  width: 120px;
+  height: 69.28px; /* width * sqrt(3)/2 */
+  margin: 34.64px 10px;
+  position: relative;
+  text-decoration: none;
+  perspective: 800px; /* for 3D hover effect */
+  transition: transform 0.5s;
+}
+
+.hex:before,
+.hex:after {
+  content: "";
+  position: absolute;
+  width: 0;
+  border-left: 60px solid transparent;
+  border-right: 60px solid transparent;
+}
+
+.hex:before {
+  bottom: 100%;
+  border-bottom: 34.64px solid #422C73;
+}
+
+.hex:after {
+  top: 100%;
+  border-top: 34.64px solid #422C73;
+}
+
+/* Hexagon inner & hover */
+.hex-in {
+  background: linear-gradient(45deg, #422C73, #D96AA7);
+  width: 120px;
+  height: 69.28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 1rem;
+  border: 2px solid rgba(255,255,255,0.2);
+  box-shadow: 0 0 10px rgba(217,106,167,0.4);
+  transition: all 0.4s ease;
+}
+
+.hex:hover .hex-in {
+  transform: rotateY(360deg) scale(1.2);
+  background: linear-gradient(45deg, #D96AA7, #88BFB5);
+  box-shadow: 0 0 20px rgba(217,106,167,0.8), 0 0 40px rgba(136,191,181,0.5);
+  border-color: #D96AA7;
+}
+
+/* Hex content */
+.hex-content {
+  text-align: center;
+  z-index: 2;
+  mix-blend-mode: overlay;
+}
+
+/* Strips on hover */
+.hex:hover::before, .hex:hover::after {
+  border-color: #D96AA7;
+  animation: stripFade 0.6s ease forwards;
+}
+
+@keyframes stripFade {
+  0% { opacity: 0.2; transform: scaleX(0); }
+  50% { opacity: 0.5; transform: scaleX(1.2); }
+  100% { opacity: 1; transform: scaleX(1); }
+}
